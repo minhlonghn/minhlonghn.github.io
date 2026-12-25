@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Nguyễn Đức Anh · Phân phối Gốm sứ Minh Long &amp; Quà tặng Doanh nghiệp</title>
   <meta name="description" content="Nguyễn Đức Anh – Chuyên phân phối chính hãng nhãn hàng gốm sứ Minh Long I và giải pháp quà tặng doanh nghiệp in logo theo yêu cầu. Liên hệ: 0989383001 – anh.nguyen@minhlong.com – ducanh@ducanh.us.">
@@ -12,52 +12,91 @@
   <meta property="og:url" content="https://milo.ducanh.us/">
   <meta property="og:image" content="https://cdn.hstatic.net/files/200000532849/file/banner_1_1a990fc8343d45f59a61300b907984a3.png">
   <meta name="theme-color" content="#FAF9F6">
+  <link rel="icon" type="image/jpeg" href="./assets/minhlong-logo.jpg">
+  <link rel="apple-touch-icon" href="./assets/minhlong-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --bg-ivory: #FAF9F6;
+      /* Apple HIG + Editorial Luxury Typography */
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", sans-serif;
+      --font-display: "Playfair Display", "New York", ui-serif, Georgia, serif;
+
+      /* Semantic Surfaces & Materials (Light Mode) */
+      --bg-canvas: #FAF9F6;
       --bg-surface: #FFFFFF;
-      --bg-tint: #F3F0E8;
-      --bg-navy: #142238;
-      --bg-navy-soft: #1C2F4C;
-      --ink-primary: #16181D;
-      --ink-secondary: #585B63;
-      --ink-muted: #868992;
-      --gold: #9E7E43;
-      --gold-light: #EFE6D5;
+      --bg-grouped: #F3F0E8;
+      --bg-navy: #13233A;
+      --material-glass: rgba(250, 249, 246, 0.78);
+      --material-blur: blur(24px) saturate(185%);
+
+      /* WCAG AA Verified Ink & Accent Tokens (>= 4.5:1) */
+      --ink-primary: #14161B;
+      --ink-secondary: #4E515A;
+      --ink-tertiary: #636670;
+      --navy-accent: #162947;
+      --navy-hover: #1E365C;
+      --gold-ink: #765821;
+      --gold-accent: #9E7E43;
+      --gold-fill: #F2EAD9;
       --gold-border: #DFCFAF;
-      --navy-accent: #182B49;
-      --hairline: #E6E3DC;
+
+      /* Hairlines & Multi-layered Ambient Shadows (Apple HIG) */
+      --separator: rgba(20, 22, 27, 0.09);
+      --separator-strong: rgba(20, 22, 27, 0.15);
+      --shadow-sm: 0 2px 8px rgba(19, 35, 58, 0.04), 0 1px 2px rgba(19, 35, 58, 0.02);
+      --shadow-md: 0 8px 24px rgba(19, 35, 58, 0.06), 0 2px 6px rgba(19, 35, 58, 0.03);
+      --shadow-lg: 0 16px 40px rgba(19, 35, 58, 0.08), 0 2px 8px rgba(19, 35, 58, 0.03);
+
+      /* Continuous Radii & 8pt Spatial Grid */
+      --radius-sm: 10px;
+      --radius-md: 14px;
       --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
       --max-w: 1120px;
+
+      /* Apple Spring Physics */
+      --spring: cubic-bezier(0.25, 1, 0.5, 1);
+      --spring-sheet: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      background: var(--bg-ivory);
+      background: var(--bg-canvas);
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.65;
-      letter-spacing: -0.005em;
+      font-size: 15.5px;
+      line-height: 1.62;
+      letter-spacing: -0.008em;
       font-feature-settings: "kern" 1, "liga" 1;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       text-rendering: optimizeLegibility;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Clean Apple Focus Ring (eliminates harsh black click outline while preserving keyboard accessibility) */
+    :focus {
+      outline: none;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid rgba(22, 41, 71, 0.42);
+      outline-offset: 3px;
+      border-radius: 8px;
     }
 
     img {
@@ -68,6 +107,11 @@
     a {
       color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -77,19 +121,22 @@
       padding: 0 24px;
     }
 
-    /* Header */
+    /* ======================================================================
+       STICKY ULTRA-THIN FROSTED GLASS HEADER (Apple HIG Material)
+       ====================================================================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(250, 249, 246, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--hairline);
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--material-glass);
+      backdrop-filter: var(--material-blur);
+      -webkit-backdrop-filter: var(--material-blur);
+      border-bottom: 1px solid var(--separator);
     }
 
     .header-inner {
-      height: 68px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -97,39 +144,52 @@
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      min-height: 48px;
       min-width: 0;
+      padding: 4px 0;
+      transition: opacity 0.25s var(--spring);
     }
 
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--navy-accent);
-      color: #F6EAD4;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-display);
-      font-size: 16.5px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+    .brand:active {
+      opacity: 0.78;
+    }
+
+    .brand-logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--separator);
+      box-shadow: var(--shadow-sm);
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      gap: 1px;
+      gap: 2px;
       min-width: 0;
     }
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.012em;
       line-height: 1.2;
       color: var(--navy-accent);
       white-space: nowrap;
@@ -138,9 +198,9 @@
     }
 
     .brand-sub {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.005em;
       color: var(--ink-secondary);
       white-space: nowrap;
       overflow: hidden;
@@ -150,45 +210,63 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
       font-size: 14px;
       font-weight: 500;
       color: var(--ink-secondary);
+      transition: color 0.25s var(--spring), background-color 0.25s var(--spring);
     }
 
     .nav-links a:hover {
       color: var(--navy-accent);
+      background: rgba(22, 41, 71, 0.05);
     }
 
     .header-cta {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      height: 38px;
-      padding: 0 16px;
+      min-height: 44px;
+      padding: 0 18px;
       border-radius: var(--radius-pill);
       background: var(--navy-accent);
       color: #FFFFFF;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      transition: opacity 0.16s ease;
+      box-shadow: var(--shadow-sm);
       flex-shrink: 0;
+      transition: transform 0.3s var(--spring), background-color 0.25s var(--spring);
     }
 
     .header-cta:hover {
-      opacity: 0.9;
+      background: var(--navy-hover);
     }
 
-    /* Hero */
+    .header-cta:active {
+      transform: scale(0.965);
+    }
+
+    /* ======================================================================
+       HERO SECTION & UNTRUNCATED INSET CONTACT PANEL
+       ====================================================================== */
     .hero {
-      padding: 56px 0 48px;
+      padding: 56px 0 64px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 44px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 48px;
       align-items: center;
     }
 
@@ -196,11 +274,12 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      min-height: 30px;
+      padding: 5px 14px;
       border-radius: var(--radius-pill);
-      background: var(--gold-light);
+      background: var(--gold-fill);
       border: 1px solid var(--gold-border);
-      color: #745826;
+      color: var(--gold-ink);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.11em;
@@ -208,27 +287,27 @@
     }
 
     .hero-title {
-      margin: 18px 0 18px;
+      margin: 20px 0 16px;
       font-family: var(--font-display);
-      font-size: clamp(2.05rem, 3.65vw, 2.95rem);
+      font-size: clamp(2.1rem, 3.7vw, 3rem);
       font-weight: 600;
       line-height: 1.24;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.015em;
       color: var(--navy-accent);
     }
 
     .hero-title em {
       font-style: italic;
       font-weight: 500;
-      color: #8A6B32;
+      color: var(--gold-ink);
     }
 
     .hero-lead {
       margin: 0 0 24px;
-      font-size: 15.5px;
-      line-height: 1.7;
+      font-size: 16px;
+      line-height: 1.68;
       color: var(--ink-secondary);
-      max-width: 56ch;
+      max-width: 54ch;
     }
 
     .hero-lead strong {
@@ -240,7 +319,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .btn-primary {
@@ -248,20 +327,27 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 46px;
-      padding: 0 22px;
+      min-height: 48px;
+      padding: 0 24px;
       border-radius: var(--radius-pill);
       background: var(--navy-accent);
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-family: inherit;
+      font-size: 15px;
       font-weight: 600;
       border: 1px solid var(--navy-accent);
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.32s var(--spring), background-color 0.25s var(--spring), box-shadow 0.25s var(--spring);
     }
 
     .btn-primary:hover {
-      opacity: 0.92;
+      background: var(--navy-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.965);
     }
 
     .btn-outline {
@@ -269,79 +355,129 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 46px;
-      padding: 0 20px;
+      min-height: 48px;
+      padding: 0 22px;
       border-radius: var(--radius-pill);
       background: var(--bg-surface);
       color: var(--ink-primary);
-      font-size: 14.5px;
+      font-family: inherit;
+      font-size: 15px;
       font-weight: 600;
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--separator-strong);
+      box-shadow: var(--shadow-sm);
       cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.32s var(--spring), border-color 0.25s var(--spring), background-color 0.25s var(--spring);
     }
 
     .btn-outline:hover {
-      border-color: var(--gold);
-      background: #FCFBF8;
+      border-color: var(--gold-accent);
+      background: #FFFEFC;
     }
 
-    .contact-quick-card {
+    .btn-outline:active {
+      transform: scale(0.965);
+    }
+
+    /* Apple HIG Inset Grouped Contact Card — Zero Email Truncation */
+    .hero-contact-card {
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-md);
-      padding: 14px 18px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
     }
 
-    .cq-item {
+    .hc-row {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 50px;
+      padding: 10px 16px;
+      transition: background-color 0.22s var(--spring);
+    }
+
+    .hc-row + .hc-row {
+      border-top: 1px solid var(--separator);
+    }
+
+    .hc-row:hover {
+      background: rgba(243, 240, 232, 0.48);
+    }
+
+    .hc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hc-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--gold-fill);
+      color: var(--gold-ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hc-text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 10px;
+      row-gap: 2px;
       min-width: 0;
     }
 
-    .cq-item + .cq-item {
-      border-left: 1px solid var(--hairline);
-      padding-left: 12px;
-    }
-
-    .cq-label {
-      font-size: 11.5px;
-      color: var(--ink-muted);
+    .hc-label {
+      font-size: 12.5px;
       font-weight: 500;
+      color: var(--ink-tertiary);
+      min-width: 112px;
     }
 
-    .cq-val {
-      font-size: 13.5px;
+    .hc-value {
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--ink-primary);
       font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-word;
     }
 
-    .cq-val:hover {
-      color: var(--gold);
+    .hc-row:hover .hc-value {
+      color: var(--navy-accent);
     }
 
+    .hc-chevron {
+      color: var(--ink-tertiary);
+      flex-shrink: 0;
+      opacity: 0.65;
+      transition: transform 0.25s var(--spring), opacity 0.25s var(--spring);
+    }
+
+    .hc-row:hover .hc-chevron {
+      opacity: 1;
+      transform: translateX(2px);
+    }
+
+    /* Hero Showcase Frame */
     .hero-visual {
-      position: relative;
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      padding: 14px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
     }
 
     .hero-img-frame {
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-      background: var(--bg-tint);
-      aspect-ratio: 4 / 3;
+      background: var(--bg-grouped);
+      aspect-ratio: 4 / 3.15;
     }
 
     .hero-img-frame img {
@@ -355,8 +491,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 6px 2px;
-      font-size: 12.5px;
+      padding: 14px 6px 2px;
+      font-size: 13px;
       color: var(--ink-secondary);
     }
 
@@ -365,66 +501,64 @@
       font-weight: 600;
     }
 
-    /* Gold Trace Divider & Stats Strip */
-    .trace-line {
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.55;
-    }
-
+    /* ======================================================================
+       HERITAGE METRICS BAND (8pt Grid)
+       ====================================================================== */
     .stats-band {
-      padding: 28px 0;
+      padding: 32px 0;
       background: var(--bg-surface);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      border-top: 1px solid var(--separator);
+      border-bottom: 1px solid var(--separator);
     }
 
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      gap: 24px;
     }
 
     .stat-box {
-      padding: 4px 10px;
+      padding: 4px 8px;
     }
 
     .stat-box + .stat-box {
-      border-left: 1px solid var(--hairline);
-      padding-left: 22px;
+      border-left: 1px solid var(--separator);
+      padding-left: 24px;
     }
 
     .stat-num {
       font-family: var(--font-display);
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      line-height: 1.1;
+      letter-spacing: -0.022em;
       color: var(--navy-accent);
       font-variant-numeric: lining-nums tabular-nums;
     }
 
     .stat-desc {
-      margin-top: 6px;
-      font-size: 13px;
-      line-height: 1.45;
+      margin-top: 8px;
+      font-size: 13.5px;
+      line-height: 1.48;
       color: var(--ink-secondary);
     }
 
-    /* Sections */
+    /* ======================================================================
+       SECTIONS & GIFT COLLECTIONS BENTO GRID
+       ====================================================================== */
     .section {
-      padding: 64px 0;
+      padding: 72px 0;
     }
 
     .section-tinted {
-      background: var(--bg-tint);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
+      background: var(--bg-grouped);
+      border-top: 1px solid var(--separator);
+      border-bottom: 1px solid var(--separator);
     }
 
     .section-head {
       max-width: 640px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
 
     .section-kicker {
@@ -432,38 +566,42 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
 
     .section-title {
       margin: 8px 0 12px;
       font-family: var(--font-display);
-      font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+      font-size: clamp(1.75rem, 2.85vw, 2.3rem);
       font-weight: 600;
-      line-height: 1.26;
-      letter-spacing: -0.01em;
+      line-height: 1.25;
+      letter-spacing: -0.014em;
       color: var(--navy-accent);
     }
 
     .section-sub {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 15px;
+      line-height: 1.6;
       color: var(--ink-secondary);
     }
 
-    /* Product Categories Grid */
     .purpose-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .purpose-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
+      border: 1px solid var(--separator);
+      box-shadow: var(--shadow-sm);
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-secondary);
@@ -472,22 +610,24 @@
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 24px;
     }
 
     .cat-card {
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      transition: transform 0.38s var(--spring), box-shadow 0.38s var(--spring), border-color 0.28s var(--spring);
     }
 
     .cat-card:hover {
       border-color: var(--gold-border);
-      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
     }
 
     .cat-thumb {
@@ -503,15 +643,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease;
+      transition: transform 0.55s var(--spring);
     }
 
     .cat-card:hover .cat-thumb img {
-      transform: scale(1.03);
+      transform: scale(1.035);
     }
 
     .cat-body {
-      padding: 18px 20px 20px;
+      padding: 20px 22px 24px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -521,7 +661,7 @@
     .cat-tag {
       font-size: 11px;
       font-weight: 700;
-      color: var(--gold);
+      color: var(--gold-ink);
       letter-spacing: 0.09em;
       text-transform: uppercase;
     }
@@ -529,45 +669,49 @@
     .cat-title {
       margin: 2px 0;
       font-family: var(--font-display);
-      font-size: 19px;
+      font-size: 19.5px;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.28;
       color: var(--navy-accent);
-      letter-spacing: -0.008em;
+      letter-spacing: -0.01em;
     }
 
     .cat-desc {
       margin: 0;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.55;
+      line-height: 1.58;
     }
 
-    /* B2B Personalization Services */
+    /* ======================================================================
+       B2B PERSONALIZATION SERVICES
+       ====================================================================== */
     .services-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
+      gap: 20px;
     }
 
     .srv-card {
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
       display: flex;
       gap: 16px;
       align-items: flex-start;
     }
 
     .srv-num {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--gold-light);
-      color: #785D2B;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gold-fill);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-ink);
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 14px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -576,63 +720,91 @@
 
     .srv-title {
       margin: 0 0 6px;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 700;
+      letter-spacing: -0.012em;
       color: var(--ink-primary);
     }
 
     .srv-desc {
       margin: 0;
-      font-size: 13.8px;
+      font-size: 14px;
       color: var(--ink-secondary);
-      line-height: 1.58;
+      line-height: 1.6;
     }
 
-    /* Why Minh Long */
     .why-strip {
-      margin-top: 28px;
+      margin-top: 24px;
       background: var(--bg-navy);
-      color: #F4F2ED;
-      border-radius: var(--radius-lg);
-      padding: 28px 30px;
+      color: #F6F4EF;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 28px;
     }
 
     .why-item h4 {
       margin: 0 0 8px;
       font-family: var(--font-display);
-      font-size: 17.5px;
+      font-size: 18px;
       font-weight: 600;
       line-height: 1.3;
-      color: #F2E2C4;
+      color: #F3E3C3;
     }
 
     .why-item p {
       margin: 0;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: rgba(244, 242, 237, 0.78);
+      font-size: 14px;
+      line-height: 1.58;
+      color: rgba(246, 244, 239, 0.84);
     }
 
-    /* Contact Section */
+    /* ======================================================================
+       DIRECT CONTACT & QUICK REQUEST FORM (44pt Touch Targets)
+       ====================================================================== */
     .contact-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 28px;
+      gap: 24px;
       align-items: stretch;
     }
 
     .profile-card {
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 28px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 24px;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .profile-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--separator);
+      box-shadow: var(--shadow-sm);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    .profile-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
     }
 
     .profile-role {
@@ -640,38 +812,40 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-ink);
     }
 
     .profile-name {
-      margin: 8px 0 10px;
+      margin: 4px 0 0;
       font-family: var(--font-display);
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 600;
-      line-height: 1.22;
-      letter-spacing: -0.01em;
+      line-height: 1.2;
+      letter-spacing: -0.012em;
       color: var(--navy-accent);
     }
 
     .profile-bio {
       margin: 0;
-      font-size: 14.2px;
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--ink-secondary);
     }
 
     .contact-list {
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--hairline);
+      border-top: 1px solid var(--separator);
     }
 
     .contact-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
       padding: 14px 0;
-      border-bottom: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--separator);
     }
 
     .contact-meta {
@@ -683,97 +857,119 @@
 
     .contact-lbl {
       font-size: 12px;
-      color: var(--ink-muted);
+      font-weight: 500;
+      color: var(--ink-tertiary);
     }
 
     .contact-link {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 600;
       color: var(--ink-primary);
       font-variant-numeric: tabular-nums;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .contact-link:hover {
       color: var(--navy-accent);
     }
 
-    .mini-btn {
-      height: 32px;
-      padding: 0 12px;
+    .action-btn-compact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--hairline);
-      background: var(--bg-ivory);
-      color: var(--ink-secondary);
+      border: 1px solid var(--separator-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: transform 0.28s var(--spring), border-color 0.22s var(--spring), background-color 0.22s var(--spring);
     }
 
-    .mini-btn:hover {
-      border-color: var(--gold);
-      color: var(--ink-primary);
+    .action-btn-compact:hover {
+      border-color: var(--gold-accent);
+      background: #FFFFFF;
+    }
+
+    .action-btn-compact:active {
+      transform: scale(0.96);
     }
 
     .inquiry-card {
       background: var(--bg-surface);
-      border: 1px solid var(--hairline);
-      border-radius: var(--radius-lg);
-      padding: 28px;
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      padding: 32px;
     }
 
     .inquiry-title {
       margin: 0 0 6px;
       font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 600;
-      line-height: 1.28;
+      line-height: 1.26;
       color: var(--navy-accent);
     }
 
     .inquiry-sub {
-      margin: 0 0 18px;
-      font-size: 13.5px;
+      margin: 0 0 20px;
+      font-size: 14px;
       color: var(--ink-secondary);
     }
 
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 14px;
     }
 
     .field label {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .field input,
     .field select,
     .field textarea {
       width: 100%;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--hairline);
-      background: var(--bg-ivory);
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--separator-strong);
+      background: var(--bg-canvas);
       color: var(--ink-primary);
       font-family: inherit;
-      font-size: 14px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 15px;
+      transition: border-color 0.22s var(--spring), background-color 0.22s var(--spring), box-shadow 0.22s var(--spring);
+    }
+
+    .field textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--ink-tertiary);
+      opacity: 0.75;
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--navy-accent);
       background: #FFFFFF;
+      box-shadow: 0 0 0 3.5px rgba(22, 41, 71, 0.1);
     }
 
     .field-row {
@@ -785,8 +981,8 @@
     .form-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 12px;
+      margin-top: 6px;
     }
 
     .form-actions .btn-primary {
@@ -794,12 +990,12 @@
       min-width: 180px;
     }
 
-    /* Footer */
+    /* Footer & Toast */
     .site-footer {
-      padding: 26px 0 34px;
-      border-top: 1px solid var(--hairline);
-      font-size: 13px;
-      color: var(--ink-muted);
+      padding: 28px 0 36px;
+      border-top: 1px solid var(--separator);
+      font-size: 13.5px;
+      color: var(--ink-tertiary);
     }
 
     .footer-inner {
@@ -812,19 +1008,24 @@
 
     .toast {
       position: fixed;
-      bottom: 22px;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--navy-accent);
+      background: rgba(20, 22, 27, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #FFFFFF;
-      padding: 9px 18px;
+      padding: 11px 20px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13.5px;
       font-weight: 500;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.25s var(--spring), transform 0.32s var(--spring);
       z-index: 90;
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -832,33 +1033,33 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Responsive */
-    @media (max-width: 920px) {
+    /* Responsive & iOS Auto-Zoom Prevention */
+    @media (max-width: 940px) {
       .nav-links {
         display: none;
       }
       .hero {
-        padding: 34px 0 36px;
+        padding: 36px 0 44px;
       }
       .hero-grid,
       .contact-layout {
         grid-template-columns: 1fr;
-        gap: 26px;
+        gap: 28px;
       }
       .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+        gap: 20px;
       }
       .stat-box:nth-child(3) {
         border-left: 0;
-        padding-left: 10px;
+        padding-left: 8px;
       }
       .catalog-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .why-strip {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 20px;
       }
     }
 
@@ -866,15 +1067,15 @@
       .container {
         padding: 0 16px;
       }
-      .contact-quick-card {
-        grid-template-columns: 1fr;
-        gap: 10px;
+      .brand-sub {
+        display: none;
       }
-      .cq-item + .cq-item {
-        border-left: 0;
-        border-top: 1px solid var(--hairline);
-        padding-left: 0;
-        padding-top: 10px;
+      .hc-text {
+        flex-direction: column;
+        gap: 1px;
+      }
+      .hc-label {
+        min-width: 0;
       }
       .catalog-grid,
       .services-grid,
@@ -882,11 +1083,27 @@
         grid-template-columns: 1fr;
       }
       .section {
-        padding: 46px 0;
+        padding: 48px 0;
       }
       .profile-card,
       .inquiry-card {
-        padding: 20px;
+        padding: 22px;
+      }
+      /* Prevent iOS Safari zoom on input focus */
+      .field input,
+      .field select,
+      .field textarea {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -894,23 +1111,25 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">ĐA</span>
+      <a href="#gioi-thieu" class="brand" aria-label="Nguyễn Đức Anh - Phân phối Gốm sứ Minh Long">
+        <span class="brand-logo-box">
+          <img src="./assets/minhlong-logo.jpg" alt="Logo Minh Long I">
+        </span>
         <span class="brand-text">
           <span class="brand-name">Nguyễn Đức Anh</span>
           <span class="brand-sub">Phân phối Gốm sứ Minh Long · Quà tặng Doanh nghiệp</span>
         </span>
       </a>
 
-      <nav class="nav-links" aria-label="Điều hướng">
+      <nav class="nav-links" aria-label="Điều hướng chính">
         <a href="#gioi-thieu">Giới thiệu</a>
         <a href="#san-pham">Bộ sưu tập quà tặng</a>
         <a href="#dich-vu-b2b">Cá nhân hóa B2B</a>
         <a href="#lien-he">Liên hệ</a>
       </nav>
 
-      <a href="tel:0989383001" class="header-cta">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="tel:0989383001" class="header-cta" aria-label="Gọi trực tiếp 0989 383 001">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
         </svg>
         <span>0989 383 001</span>
@@ -934,19 +1153,60 @@
             <a href="https://zalo.me/0989383001" target="_blank" rel="noopener" class="btn-outline">Nhắn Zalo 0989 383 001</a>
           </div>
 
-          <div class="contact-quick-card" aria-label="Thông tin liên hệ trực tiếp">
-            <div class="cq-item">
-              <span class="cq-label">Điện thoại / Zalo</span>
-              <a href="tel:0989383001" class="cq-val">0989 383 001</a>
-            </div>
-            <div class="cq-item">
-              <span class="cq-label">Email Minh Long</span>
-              <a href="mailto:anh.nguyen@minhlong.com" class="cq-val" title="anh.nguyen@minhlong.com">anh.nguyen@minhlong.com</a>
-            </div>
-            <div class="cq-item">
-              <span class="cq-label">Email trực tiếp</span>
-              <a href="mailto:ducanh@ducanh.us" class="cq-val" title="ducanh@ducanh.us">ducanh@ducanh.us</a>
-            </div>
+          <!-- Apple HIG Inset Grouped Contact List (Hiển thị đầy đủ 100% email & SĐT, không bao giờ cắt chữ) -->
+          <div class="hero-contact-card" aria-label="Thông tin liên hệ trực tiếp">
+            <a href="tel:0989383001" class="hc-row">
+              <span class="hc-left">
+                <span class="hc-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </span>
+                <span class="hc-text">
+                  <span class="hc-label">Điện thoại / Zalo</span>
+                  <span class="hc-value">0989 383 001</span>
+                </span>
+              </span>
+              <svg class="hc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+
+            <a href="mailto:anh.nguyen@minhlong.com" class="hc-row">
+              <span class="hc-left">
+                <span class="hc-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </span>
+                <span class="hc-text">
+                  <span class="hc-label">Email Minh Long</span>
+                  <span class="hc-value">anh.nguyen@minhlong.com</span>
+                </span>
+              </span>
+              <svg class="hc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
+
+            <a href="mailto:ducanh@ducanh.us" class="hc-row">
+              <span class="hc-left">
+                <span class="hc-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                  </svg>
+                </span>
+                <span class="hc-text">
+                  <span class="hc-label">Email trực tiếp</span>
+                  <span class="hc-value">ducanh@ducanh.us</span>
+                </span>
+              </span>
+              <svg class="hc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </a>
           </div>
         </div>
 
@@ -990,7 +1250,7 @@
         <div class="section-head">
           <div class="section-kicker">Danh mục phân phối</div>
           <h2 class="section-title">Bộ sưu tập quà tặng doanh nghiệp nổi bật</h2>
-          <p class="section-sub">Đa dạng phân khúc từ quà tặng tri ân số lượng lớn đến tặng phẩm ngoại giao, VIP mạ vàng 24K.</p>
+          <p class="section-sub">Đa dạng phân khúc từ quà tặng tri ân số lượng lớn đến tặng phẩm ngoại giao, VIP trang trí vàng 24K.</p>
         </div>
 
         <div class="purpose-pills" aria-label="Mục đích quà tặng">
@@ -1143,8 +1403,15 @@
         <div class="contact-layout">
           <div class="profile-card">
             <div>
-              <span class="profile-role">Chuyên viên Phân phối &amp; Quà tặng Doanh nghiệp</span>
-              <h3 class="profile-name">Nguyễn Đức Anh</h3>
+              <div class="profile-head">
+                <span class="profile-logo">
+                  <img src="./assets/minhlong-logo.jpg" alt="Logo Minh Long I" loading="lazy">
+                </span>
+                <div>
+                  <span class="profile-role">Chuyên viên Phân phối &amp; Quà tặng B2B</span>
+                  <h3 class="profile-name">Nguyễn Đức Anh</h3>
+                </div>
+              </div>
               <p class="profile-bio">
                 Phân phối chính hãng sản phẩm gốm sứ Minh Long I · Tư vấn giải pháp quà tặng B2B, in ấn logo, sản xuất hộp quà theo yêu cầu cho doanh nghiệp, ngân hàng, cơ quan và tổ chức.
               </p>
@@ -1156,9 +1423,9 @@
                   <span class="contact-lbl">Điện thoại / Zalo</span>
                   <a href="tel:0989383001" class="contact-link">0989 383 001</a>
                 </div>
-                <div style="display:flex; gap:6px;">
-                  <a href="https://zalo.me/0989383001" target="_blank" rel="noopener" class="mini-btn">Mở Zalo</a>
-                  <button type="button" class="mini-btn" data-copy="0989383001">Sao chép</button>
+                <div style="display:flex; gap:8px;">
+                  <a href="https://zalo.me/0989383001" target="_blank" rel="noopener" class="action-btn-compact">Mở Zalo</a>
+                  <button type="button" class="action-btn-compact" data-copy="0989383001">Sao chép</button>
                 </div>
               </div>
 
@@ -1167,15 +1434,15 @@
                   <span class="contact-lbl">Email Minh Long</span>
                   <a href="mailto:anh.nguyen@minhlong.com" class="contact-link">anh.nguyen@minhlong.com</a>
                 </div>
-                <button type="button" class="mini-btn" data-copy="anh.nguyen@minhlong.com">Sao chép</button>
+                <button type="button" class="action-btn-compact" data-copy="anh.nguyen@minhlong.com">Sao chép</button>
               </div>
 
               <div class="contact-row">
                 <div class="contact-meta">
-                  <span class="contact-lbl">Email cá nhân</span>
+                  <span class="contact-lbl">Email trực tiếp</span>
                   <a href="mailto:ducanh@ducanh.us" class="contact-link">ducanh@ducanh.us</a>
                 </div>
-                <button type="button" class="mini-btn" data-copy="ducanh@ducanh.us">Sao chép</button>
+                <button type="button" class="action-btn-compact" data-copy="ducanh@ducanh.us">Sao chép</button>
               </div>
             </div>
           </div>
