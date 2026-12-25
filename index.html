@@ -3,32 +3,1306 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minh Long I · Hệ thống công cụ nội bộ</title>
+  <meta name="color-scheme" content="light">
+  <title>Nguyễn Đức Anh · Phân phối Gốm sứ Minh Long &amp; Quà tặng Doanh nghiệp</title>
+  <meta name="description" content="Nguyễn Đức Anh – Chuyên phân phối chính hãng nhãn hàng gốm sứ Minh Long I và giải pháp quà tặng doanh nghiệp in logo theo yêu cầu. Liên hệ: 0989383001 – anh.nguyen@minhlong.com – ducanh@ducanh.us.">
+  <meta property="og:title" content="Nguyễn Đức Anh · Phân phối Gốm sứ Minh Long &amp; Quà tặng Doanh nghiệp">
+  <meta property="og:description" content="Tư vấn &amp; phân phối chính hãng gốm sứ Minh Long I, quà tặng doanh nghiệp in logo, hộp quà thiết kế riêng. Liên hệ: 0989 383 001.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://milo.ducanh.us/">
+  <meta property="og:image" content="https://cdn.hstatic.net/files/200000532849/file/banner_1_1a990fc8343d45f59a61300b907984a3.png">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F5F5F7; color: #111113; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 20px; box-sizing: border-box; }
-    .panel { width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #E3E3E7; border-radius: 16px; overflow: hidden; }
-    .head { padding: 18px 20px 14px; border-bottom: 1px solid #E3E3E7; }
-    .head h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-    .head p { margin: 4px 0 0; font-size: 13px; color: #66656B; }
-    .trace { height: 1.5px; background: #A88A4E; }
-    .links a { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; color: #111113; text-decoration: none; font-size: 15px; font-weight: 500; border-bottom: 1px solid #E3E3E7; }
-    .links a:last-child { border-bottom: 0; }
-    .links a:hover { background: #F7F7F9; }
-    .links span.path { font-size: 12.5px; color: #8A8990; font-weight: 400; font-variant-numeric: tabular-nums; }
+    :root {
+      --bg-ivory: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-tint: #F3F0E8;
+      --bg-navy: #142238;
+      --bg-navy-soft: #1C2F4C;
+      --ink-primary: #16181D;
+      --ink-secondary: #585B63;
+      --ink-muted: #868992;
+      --gold: #9E7E43;
+      --gold-light: #EFE6D5;
+      --gold-border: #DFCFAF;
+      --navy-accent: #182B49;
+      --hairline: #E6E3DC;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy-accent);
+      color: #F6EAD4;
+      display: grid;
+      place-items: center;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--navy-accent);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: opacity 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .header-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      color: #785D2B;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      margin: 18px 0 16px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--navy-accent);
+    }
+
+    .hero-lead {
+      margin: 0 0 24px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+      max-width: 56ch;
+    }
+
+    .hero-lead strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--navy-accent);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: #FCFBF8;
+    }
+
+    .contact-quick-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cq-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cq-item + .cq-item {
+      border-left: 1px solid var(--hairline);
+      padding-left: 12px;
+    }
+
+    .cq-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .cq-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cq-val:hover {
+      color: var(--gold);
+    }
+
+    .hero-visual {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .hero-img-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-tint);
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 6px 2px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .hero-caption strong {
+      color: var(--navy-accent);
+      font-weight: 600;
+    }
+
+    /* Gold Trace Divider & Stats Strip */
+    .trace-line {
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.55;
+    }
+
+    .stats-band {
+      padding: 28px 0;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .stat-box {
+      padding: 4px 10px;
+    }
+
+    .stat-box + .stat-box {
+      border-left: 1px solid var(--hairline);
+      padding-left: 22px;
+    }
+
+    .stat-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--navy-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-tinted {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .section-title {
+      margin: 8px 0 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--navy-accent);
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Product Categories Grid */
+    .purpose-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .purpose-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .cat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .cat-card:hover {
+      border-color: var(--gold-border);
+      transform: translateY(-2px);
+    }
+
+    .cat-thumb {
+      aspect-ratio: 16 / 11;
+      background: #F4F1EA;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .cat-card:hover .cat-thumb img {
+      transform: scale(1.03);
+    }
+
+    .cat-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .cat-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cat-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .cat-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    /* B2B Personalization Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .srv-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .srv-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gold-light);
+      color: #785D2B;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .srv-title {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .srv-desc {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-secondary);
+      line-height: 1.58;
+    }
+
+    /* Why Minh Long */
+    .why-strip {
+      margin-top: 28px;
+      background: var(--bg-navy);
+      color: #F4F2ED;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .why-item h4 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #F0DFC0;
+    }
+
+    .why-item p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: rgba(244, 242, 237, 0.78);
+    }
+
+    /* Contact Section */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .profile-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .profile-role {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .profile-name {
+      margin: 6px 0 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--navy-accent);
+    }
+
+    .profile-bio {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--ink-secondary);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .contact-lbl {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .contact-link {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+      word-break: break-all;
+    }
+
+    .contact-link:hover {
+      color: var(--navy-accent);
+    }
+
+    .mini-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline);
+      background: var(--bg-ivory);
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink-primary);
+    }
+
+    .inquiry-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .inquiry-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .inquiry-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-ivory);
+      color: var(--ink-primary);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .form-actions .btn-primary {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 26px 0 34px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 34px 0 36px;
+      }
+      .hero-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .stat-box:nth-child(3) {
+        border-left: 0;
+        padding-left: 10px;
+      }
+      .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .why-strip {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+      .contact-quick-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .cq-item + .cq-item {
+        border-left: 0;
+        border-top: 1px solid var(--hairline);
+        padding-left: 0;
+        padding-top: 10px;
+      }
+      .catalog-grid,
+      .services-grid,
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+      .section {
+        padding: 46px 0;
+      }
+      .profile-card,
+      .inquiry-card {
+        padding: 20px;
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="panel">
-    <div class="head">
-      <h1>Minh Long I</h1>
-      <p>Chọn phân hệ làm việc</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">ĐA</span>
+        <span class="brand-text">
+          <span class="brand-name">Nguyễn Đức Anh</span>
+          <span class="brand-sub">Phân phối Gốm sứ Minh Long · Quà tặng Doanh nghiệp</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#san-pham">Bộ sưu tập quà tặng</a>
+        <a href="#dich-vu-b2b">Cá nhân hóa B2B</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <a href="tel:0989383001" class="header-cta">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        <span>0989 383 001</span>
+      </a>
     </div>
-    <div class="trace"></div>
-    <nav class="links">
-      <a href="/bg/"><span>Soạn Báo Giá &amp; Hợp Đồng</span><span class="path">/bg</span></a>
-      <a href="/bg/ton-kho/"><span>Kiểm Tra Tồn Kho</span><span class="path">/bg/ton-kho</span></a>
-      <a href="/bg/hang-muon/"><span>Quản Lý Hàng Mượn</span><span class="path">/bg/hang-muon</span></a>
-    </nav>
+  </header>
+
+  <main>
+    <!-- HERO / GIỚI THIỆU -->
+    <section id="gioi-thieu" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Gốm sứ Minh Long I · Giải pháp Quà tặng B2B</span>
+          <h1 class="hero-title">Tinh hoa gốm sứ Việt cho quà tặng doanh nghiệp xứng tầm</h1>
+          <p class="hero-lead">
+            Xin chào, tôi là <strong>Nguyễn Đức Anh</strong> — chuyên tư vấn và phân phối chính hãng nhãn hàng <strong>gốm sứ Minh Long</strong>, cung cấp giải pháp quà tặng doanh nghiệp trọn gói từ chọn mẫu, in ấn logo thương hiệu đến thiết kế hộp quà sang trọng cho đối tác, hội nghị và dịp lễ Tết.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#lien-he" class="btn-primary">Liên hệ tư vấn &amp; báo giá</a>
+            <a href="https://zalo.me/0989383001" target="_blank" rel="noopener" class="btn-outline">Nhắn Zalo 0989 383 001</a>
+          </div>
+
+          <div class="contact-quick-card" aria-label="Thông tin liên hệ trực tiếp">
+            <div class="cq-item">
+              <span class="cq-label">Điện thoại / Zalo</span>
+              <a href="tel:0989383001" class="cq-val">0989 383 001</a>
+            </div>
+            <div class="cq-item">
+              <span class="cq-label">Email Minh Long</span>
+              <a href="mailto:anh.nguyen@minhlong.com" class="cq-val" title="anh.nguyen@minhlong.com">anh.nguyen@minhlong.com</a>
+            </div>
+            <div class="cq-item">
+              <span class="cq-label">Email trực tiếp</span>
+              <a href="mailto:ducanh@ducanh.us" class="cq-val" title="ducanh@ducanh.us">ducanh@ducanh.us</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-img-frame">
+            <img src="https://cdn.hstatic.net/files/200000532849/file/banner_1_1a990fc8343d45f59a61300b907984a3.png" alt="Giải pháp quà tặng doanh nghiệp gốm sứ Minh Long">
+          </div>
+          <div class="hero-caption">
+            <span><strong>Gốm sứ Minh Long I</strong> · Hơn 55 năm di sản sứ Việt</span>
+            <span>In logo &amp; Hộp quà B2B</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DẢI CON SỐ ẤN TƯỢNG -->
+    <section class="stats-band" aria-label="Những con số ấn tượng của Minh Long">
+      <div class="container stats-grid">
+        <div class="stat-box">
+          <div class="stat-num">55+</div>
+          <div class="stat-desc">Năm tạo dựng tinh hoa gốm sứ Việt, kết hợp truyền thống và công nghệ</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">28</div>
+          <div class="stat-desc">Năm liên tục đạt danh hiệu Hàng Việt Nam Chất Lượng Cao</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">12+</div>
+          <div class="stat-desc">Thị trường quốc tế khắt khe đón nhận năng lực chế tác của Minh Long</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">200K+</div>
+          <div class="stat-desc">Doanh nghiệp, tổ chức trong nước và quốc tế tin tưởng lựa chọn</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BỘ SƯU TẬP QUÀ TẶNG DOANH NGHIỆP -->
+    <section id="san-pham" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Danh mục phân phối</div>
+          <h2 class="section-title">Bộ sưu tập quà tặng doanh nghiệp nổi bật</h2>
+          <p class="section-sub">Đa dạng phân khúc từ quà tặng tri ân số lượng lớn đến tặng phẩm ngoại giao, VIP mạ vàng 24K.</p>
+        </div>
+
+        <div class="purpose-pills" aria-label="Mục đích quà tặng">
+          <span class="purpose-pill">Quà đối tác &amp; Khách VIP</span>
+          <span class="purpose-pill">Quà Tết doanh nghiệp</span>
+          <span class="purpose-pill">Quà đại hội · Kỷ niệm thành lập</span>
+          <span class="purpose-pill">Quà tặng sức khỏe</span>
+          <span class="purpose-pill">Quà tri ân khách hàng &amp; nhân sự</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/bt_van_lang.png" alt="Bộ trà gốm sứ Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Tặng phẩm tiêu biểu</span>
+              <h3 class="cat-title">Bộ Trà Cao Cấp</h3>
+              <p class="cat-desc">Bộ trà Văn Lang, Sơn Hà, Camellia, Jasmine, Hoàng Cung… kiểu dáng thanh lịch, bề mặt men sứ sáng bóng dễ dàng in ấn logo trang trọng.</p>
+            </div>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/bba_chim_lac.png" alt="Bộ bàn ăn Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Gắn kết &amp; Tri ân</span>
+              <h3 class="cat-title">Bộ Bàn Ăn Gia Đình &amp; Tiệc</h3>
+              <p class="cat-desc">Bộ đồ ăn Chim Lạc, Vinh Quy, Men Ngọc, Daisy… món quà thiết thực gửi trao thông điệp sum vầy cho dịp Tết và sự kiện tri ân cuối năm.</p>
+            </div>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/binh_hoa_hoi_tuu.png" alt="Bình hoa nghệ thuật Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Quà ngoại giao</span>
+              <h3 class="cat-title">Bình Hoa Nghệ Thuật</h3>
+              <p class="cat-desc">Bình hoa Hội Tụ, Thuận Buồm, Thịnh Vượng trang trí vàng tinh xảo — điểm nhấn sang trọng cho không gian tiếp khách và lễ kỷ niệm.</p>
+            </div>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/tuong_linh_vat.png" alt="Tượng linh vật phong thủy Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Chế tác độc bản</span>
+              <h3 class="cat-title">Tượng Linh Vật &amp; Nghệ Thuật</h3>
+              <p class="cat-desc">Tượng linh vật theo năm, Bảo Mã và vật phẩm trưng bày chế tác tỉ mỉ, gửi gắm lời chúc hanh thông, phát đạt tới lãnh đạo và đối tác.</p>
+            </div>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/noi_su.png" alt="Nồi sứ dưỡng sinh Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Quà tặng sức khỏe</span>
+              <h3 class="cat-title">Sứ Dưỡng Sinh HealthyCook</h3>
+              <p class="cat-desc">Nồi sứ, ấm sứ và hộp sứ dưỡng sinh không chì, không cadmium — lựa chọn quà tặng chăm sóc sức khỏe hiện đại và bền vững.</p>
+            </div>
+          </article>
+
+          <article class="cat-card">
+            <div class="cat-thumb">
+              <img src="https://cdn.hstatic.net/files/200000532849/file/khay-mut_c5069e69f32746628b63d019c9ae5a20.png" alt="Khay mứt và ly sứ quà tặng Minh Long" loading="lazy">
+            </div>
+            <div class="cat-body">
+              <span class="cat-tag">Linh hoạt ngân sách</span>
+              <h3 class="cat-title">Khay Mứt, Ca Trà &amp; Ly Sứ</h3>
+              <p class="cat-desc">Khay mứt Tết 5 ngăn, ca trà có nắp, ly sứ Nam Quốc, phin cà phê sứ… tối ưu chi phí cho các chương trình hội nghị, khuyến mãi lớn.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIẢI PHÁP CÁ NHÂN HÓA DOANH NGHIỆP -->
+    <section id="dich-vu-b2b" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Đồng hành trọn gói</div>
+          <h2 class="section-title">Giải pháp cá nhân hóa quà tặng cho doanh nghiệp</h2>
+          <p class="section-sub">Mỗi bộ quà tặng không chỉ dừng lại ở công năng sử dụng mà còn truyền tải câu chuyện và bản sắc riêng của thương hiệu bạn.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="srv-card">
+            <span class="srv-num">01</span>
+            <div>
+              <h3 class="srv-title">In logo &amp; thông điệp thương hiệu trên sứ</h3>
+              <p class="srv-desc">Hỗ trợ lên maket trực quan và in nung logo ở nhiệt độ cao theo tiêu chuẩn Minh Long, đảm bảo màu sắc chuẩn xác, bền vĩnh cửu và an toàn cho người sử dụng.</p>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <span class="srv-num">02</span>
+            <div>
+              <h3 class="srv-title">Thiết kế hộp quà &amp; bao bì đồng bộ</h3>
+              <p class="srv-desc">Cung cấp hộp cứng âm dương, hộp lót lụa định hình, ép kim logo và túi giấy cao cấp đồng bộ với màu sắc nhận diện thương hiệu của doanh nghiệp.</p>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <span class="srv-num">03</span>
+            <div>
+              <h3 class="srv-title">Tư vấn mẫu gốm sứ sát ngân sách</h3>
+              <p class="srv-desc">Đề xuất nhanh phương án sản phẩm, hoa văn và quy cách đóng gói phù hợp với từng mức ngân sách, đối tượng người nhận và tiến độ sự kiện.</p>
+            </div>
+          </div>
+
+          <div class="srv-card">
+            <span class="srv-num">04</span>
+            <div>
+              <h3 class="srv-title">Phân phối chính hãng · Đầy đủ chứng từ</h3>
+              <p class="srv-desc">Hàng hóa chính hãng Minh Long I, hợp đồng – hóa đơn VAT minh bạch, kiểm soát chất lượng đồng đều và hỗ trợ giao nhận tận nơi đúng hẹn.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="why-strip">
+          <div class="why-item">
+            <h4>Thương hiệu sứ hàng đầu Việt Nam</h4>
+            <p>Được tin chọn từ bàn ăn gia đình đến các sự kiện ngoại giao quốc gia và bàn tiệc Michelin Guide.</p>
+          </div>
+          <div class="why-item">
+            <h4>Thiết kế đậm bản sắc văn hóa</h4>
+            <p>Họa tiết trang nhã, giao thoa hài hòa giữa nét truyền thống Việt Nam và ngôn ngữ thẩm mỹ đương đại.</p>
+          </div>
+          <div class="why-item">
+            <h4>Kỹ thuật chế tác tinh xảo</h4>
+            <p>Công nghệ nung nhiệt độ cao cho cốt sứ đanh bền, lớp men trong trẻo và đường nét hoàn thiện sắc sảo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIÊN HỆ -->
+    <section id="lien-he" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Kết nối trực tiếp</div>
+          <h2 class="section-title">Liên hệ tư vấn &amp; nhận đề xuất quà tặng</h2>
+          <p class="section-sub">Liên hệ trực tiếp với tôi qua điện thoại, Zalo hoặc email để nhận tư vấn mẫu mã và chính sách chiết khấu doanh nghiệp tốt nhất.</p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="profile-card">
+            <div>
+              <span class="profile-role">Chuyên viên Phân phối &amp; Quà tặng Doanh nghiệp</span>
+              <h3 class="profile-name">Nguyễn Đức Anh</h3>
+              <p class="profile-bio">
+                Phân phối chính hãng sản phẩm gốm sứ Minh Long I · Tư vấn giải pháp quà tặng B2B, in ấn logo, sản xuất hộp quà theo yêu cầu cho doanh nghiệp, ngân hàng, cơ quan và tổ chức.
+              </p>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-meta">
+                  <span class="contact-lbl">Điện thoại / Zalo</span>
+                  <a href="tel:0989383001" class="contact-link">0989 383 001</a>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <a href="https://zalo.me/0989383001" target="_blank" rel="noopener" class="mini-btn">Mở Zalo</a>
+                  <button type="button" class="mini-btn" data-copy="0989383001">Sao chép</button>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-meta">
+                  <span class="contact-lbl">Email Minh Long</span>
+                  <a href="mailto:anh.nguyen@minhlong.com" class="contact-link">anh.nguyen@minhlong.com</a>
+                </div>
+                <button type="button" class="mini-btn" data-copy="anh.nguyen@minhlong.com">Sao chép</button>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-meta">
+                  <span class="contact-lbl">Email cá nhân</span>
+                  <a href="mailto:ducanh@ducanh.us" class="contact-link">ducanh@ducanh.us</a>
+                </div>
+                <button type="button" class="mini-btn" data-copy="ducanh@ducanh.us">Sao chép</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="inquiry-card">
+            <h3 class="inquiry-title">Gửi nhanh nhu cầu tư vấn</h3>
+            <p class="inquiry-sub">Điền thông tin sơ bộ để soạn nhanh email hoặc tin nhắn Zalo gửi trực tiếp tới Đức Anh.</p>
+
+            <form id="inquiryForm" class="form-stack">
+              <div class="field">
+                <label for="fCompany">Tên doanh nghiệp / Đơn vị</label>
+                <input type="text" id="fCompany" placeholder="VD: Công ty Cổ phần ABC">
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="fName">Người liên hệ *</label>
+                  <input type="text" id="fName" required placeholder="Họ và tên của bạn">
+                </div>
+                <div class="field">
+                  <label for="fPhone">Số điện thoại *</label>
+                  <input type="tel" id="fPhone" required placeholder="09xxxxxxxx">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="fPurpose">Dòng quà tặng quan tâm</label>
+                  <select id="fPurpose">
+                    <option value="Bộ trà in logo doanh nghiệp">Bộ trà in logo doanh nghiệp</option>
+                    <option value="Bộ bàn ăn quà Tết / tri ân">Bộ bàn ăn quà Tết / tri ân</option>
+                    <option value="Bình hoa / Tượng sứ quà VIP">Bình hoa / Tượng sứ quà VIP</option>
+                    <option value="Sứ dưỡng sinh HealthyCook">Sứ dưỡng sinh HealthyCook</option>
+                    <option value="Ly sứ / Ca trà / Khay mứt số lượng lớn">Ly sứ / Ca trà / Khay mứt số lượng lớn</option>
+                    <option value="Tư vấn giải pháp theo ngân sách">Tư vấn giải pháp theo ngân sách</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fQty">Số lượng / Ngân sách dự kiến</label>
+                  <input type="text" id="fQty" placeholder="VD: 200 bộ · ~500k/bộ">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="fNote">Ghi chú thêm (in logo, hộp quà, thời gian cần hàng…)</label>
+                <textarea id="fNote" rows="2" placeholder="Nhập yêu cầu cụ thể (nếu có)..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">Gửi qua Email</button>
+                <button type="button" id="btnSendZalo" class="btn-outline">Copy &amp; Mở Zalo</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; Nguyễn Đức Anh · Phân phối Gốm sứ Minh Long &amp; Quà tặng Doanh nghiệp</span>
+      <span>0989 383 001 &middot; anh.nguyen@minhlong.com &middot; ducanh@ducanh.us</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById("toast");
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastEl._t);
+        toastEl._t = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(okMsg);
+          });
+          return;
+        }
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(okMsg);
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var val = btn.getAttribute("data-copy") || "";
+          copyText(val, "Đã sao chép: " + val);
+        });
+      });
+
+      function buildSummaryText() {
+        var company = (document.getElementById("fCompany").value || "").trim();
+        var name = (document.getElementById("fName").value || "").trim();
+        var phone = (document.getElementById("fPhone").value || "").trim();
+        var purpose = document.getElementById("fPurpose").value || "";
+        var qty = (document.getElementById("fQty").value || "").trim();
+        var note = (document.getElementById("fNote").value || "").trim();
+
+        var lines = [
+          "Chào anh Đức Anh, tôi cần tư vấn quà tặng gốm sứ Minh Long:",
+          company ? "- Đơn vị: " + company : "",
+          name ? "- Người liên hệ: " + name : "",
+          phone ? "- Số điện thoại: " + phone : "",
+          purpose ? "- Dòng sản phẩm: " + purpose : "",
+          qty ? "- Số lượng / Ngân sách: " + qty : "",
+          note ? "- Ghi chú: " + note : ""
+        ];
+        return lines.filter(Boolean).join("\n");
+      }
+
+      var form = document.getElementById("inquiryForm");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var company = (document.getElementById("fCompany").value || "").trim();
+          var name = (document.getElementById("fName").value || "").trim();
+          var subject = "Yêu cầu tư vấn Quà tặng Minh Long" + (company ? " - " + company : (name ? " - " + name : ""));
+          var body = buildSummaryText();
+          var mailto =
+            "mailto:anh.nguyen@minhlong.com?cc=ducanh@ducanh.us" +
+            "&subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+          window.location.href = mailto;
+        });
+      }
+
+      var btnZalo = document.getElementById("btnSendZalo");
+      if (btnZalo) {
+        btnZalo.addEventListener("click", function () {
+          var summary = buildSummaryText();
+          copyText(summary, "Đã sao chép nội dung yêu cầu — hãy dán vào khung chat Zalo");
+          setTimeout(function () {
+            window.open("https://zalo.me/0989383001", "_blank", "noopener");
+          }, 350);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
